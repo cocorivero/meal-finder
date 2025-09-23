@@ -5,6 +5,10 @@
   {
     <img src="@Model.ThumbUrl" class="card-img-top" alt="Imagen de @Model.Name" />
   }
+  else
+  {
+    <img src="@Url.Content("~/img/placeholder-food.png")" class="card-img-top" alt="Imagen de @Model.Name" />
+  }
 
   <div class="card-body d-flex flex-column">
     <h5 class="card-title mb-1">@Model.Name</h5>
@@ -19,6 +23,7 @@
       {
         @: · @Model.Area
       }
+
     </p>
 
     @* @if (!string.IsNullOrWhiteSpace(Model.Description))

@@ -2,6 +2,22 @@
 @{
     ViewData["Title"] = "Resultados";
 }
+@{
+    var letters = Enumerable.Range('A', 26).Select(x => (char)x).ToList();
+}
+<nav class="mb-3">
+    <div class="d-flex flex-wrap gap-2">
+        @foreach (var ch in letters)
+        {
+            <a class="btn btn-sm btn-outline-secondary" asp-controller="Meals" asp-action="Index" asp-route-f="@ch">
+                @ch
+            </a>
+        }
+        <a class="btn btn-sm btn-outline-primary ms-2" asp-controller="Meals" asp-action="Index" asp-route-scope="all">
+            Todos
+        </a>
+    </div>
+</nav>
 
 <h1 class="mb-1">Resultados para "@Model.Query"</h1>
 @if (Model.Meals?.Count > 0)

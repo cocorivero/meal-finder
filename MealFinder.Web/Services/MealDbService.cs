@@ -129,5 +129,45 @@ public class MealDbService : IMealService
     }
 
     private static string? GetProp(MealDbMeal m, string name)
-        => (string?) typeof(MealDbMeal).GetProperty(name)?.GetValue(m);
+        => (string?)typeof(MealDbMeal).GetProperty(name)?.GetValue(m);
+
+    public async Task<List<MealListItemVm>> SearchByFirstLetterAsync(char letter, CancellationToken ct = default)
+    {
+        var l = char.ToLowerInvariant(letter);
+        try
+        {
+            using var resp = await _http.GetAsync($"search.php?f={Uri.EscapeDataString(l.ToString())}", ct);
+            if (!resp.IsSuccessStatusCode) return new();
+
+            await using var stream = await resp.Content.ReadAsStreamAsync(ct);
+            var data = await JsonSerializer.DeserializeAsync<MealDbSearchResponse>(stream, _json, ct);
+
+            if (data?.meals is null) return new();
+
+            return data.meals.Select(m => new MealListItemVm
+            {
+                Id = m.idMeal,
+                Name = m.strMeal,
+                ThumbUrl = m.strMealThumb,
+                Category = m.strCategory,
+                Area = m.strArea,
+                Description = Truncate(m.strInstructions, 180)
+            }).ToList();
+        }
+        catch { return new(); }
+    }
+
+    public async Task<List<MealListItemVm>> SearchAllByAlphabetAsync(CancellationToken ct = default)
+    {
+        var dict = new Dictionary<string, MealListItemVm>(StringComparer.Ordinal);
+        for (char c = 'a'; c <= 'z'; c++)
+        {
+            var chunk = await SearchByFirstLetterAsync(c, ct);
+            foreach (var item in chunk)
+                dict[item.Id] = item; // evita duplicados por Id
+        }
+        return dict.Values.OrderBy(v => v.Name).ToList();
+    }
+
+
 }
