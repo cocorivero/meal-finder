@@ -1,7 +1,45 @@
 @model MealDetailVm
 @{
-    ViewData["Title"] = "Detalle";
+    ViewData["Title"] = @Model.Name ?? "Detalle";
 }
-<h1>Detalle del plato @Model.Id</h1>
-<p class="text-muted">Aquí mostraremos imagen, ingredientes y pasos (TheMealDB) en el próximo paso.</p>
-<p><a asp-controller="Meals" asp-action="Search">← Volver a buscar</a></p>
+<div class="row g-4">
+    <div class="col-md-5">
+        @if (!string.IsNullOrWhiteSpace(Model.ThumbUrl))
+        {
+            <img class="img-fluid rounded" src="@Model.ThumbUrl" alt="Imagen de @Model.Name" />
+        }
+    </div>
+    <div class="col-md-7">
+        <h1 class="mb-2">@Model.Name</h1>
+
+        @if (Model.Ingredients?.Count > 0)
+        {
+            <h5>Ingredientes</h5>
+            <ul class="list-unstyled">
+                @foreach (var (ingredient, measure) in Model.Ingredients)
+                {
+                    <li>• @ingredient @(!string.IsNullOrWhiteSpace(measure) ? $"({measure})" : "")</li>
+                }
+            </ul>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Instructions))
+        {
+            <h5>Instrucciones</h5>
+            <p style="white-space:pre-line">@Model.Instructions</p>
+        }
+
+        <div class="mt-3">
+            @if (!string.IsNullOrWhiteSpace(Model.SourceUrl))
+            {
+                <a class="btn btn-outline-secondary me-2" href="@Model.SourceUrl" target="_blank" rel="noopener">Fuente</a>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.YouTubeUrl))
+            {
+                <a class="btn btn-outline-secondary" href="@Model.YouTubeUrl" target="_blank" rel="noopener">YouTube</a>
+            }
+        </div>
+
+        <p class="mt-4"><a asp-controller="Meals" asp-action="Search">← Volver a buscar</a></p>
+    </div>
+</div>

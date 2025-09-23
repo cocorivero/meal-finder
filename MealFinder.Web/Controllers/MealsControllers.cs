@@ -1,62 +1,50 @@
 using Microsoft.AspNetCore.Mvc;
 using MealFinder.Web.Models;
+using MealFinder.Web.Services;
 
 namespace MealFinder.Web.Controllers;
 
 public class MealsController : Controller
 {
-    // Page 2: Search
-    [HttpGet]
-    public IActionResult Search()
-        => View(new SearchFormVm());
+    private readonly IMealService _meals;
 
-    // Page 3: Results (por ahora sin API; mostramos UI y, si pones "demo", simulamos datos)
+    public MealsController(IMealService meals) => _meals = meals;
+
+    // Search (igual que antes)
     [HttpGet]
-    public IActionResult Results([FromQuery] SearchFormVm model)
+    public IActionResult Search() => View(new SearchFormVm());
+
+    // Results: ahora llama a la API real
+    [HttpGet]
+    public async Task<IActionResult> Results([FromQuery] SearchFormVm model, CancellationToken ct)
     {
         if (!ModelState.IsValid)
             return View("Search", model);
 
-        var vm = new SearchResultsVm { Query = model.Query };
+        var items = await _meals.SearchAsync(model.Query, ct);
 
-        // TEMP: datos de ejemplo para ver la UI (borra esto cuando conectemos TheMealDB)
-        if (string.Equals(model.Query, "demo", StringComparison.OrdinalIgnoreCase))
+        var vm = new SearchResultsVm
         {
-            vm.Meals = new()
-            {
-                new MealListItemVm
-                {
-                    Id = "52772",
-                    Name = "Spaghetti Carbonara",
-                    ThumbUrl = "https://www.themealdb.com/images/media/meals/llcbn01574260722.jpg",
-                    Category = "Pasta",
-                    Area = "Italian",
-                    Description = "Clásica pasta cremosa con panceta y parmesano."
-                },
-                new MealListItemVm
-                {
-                    Id = "52944",
-                    Name = "Tuna Nicoise",
-                    ThumbUrl = "https://www.themealdb.com/images/media/meals/yypwwq1511304979.jpg",
-                    Category = "Salad",
-                    Area = "French",
-                    Description = "Ensalada fresca con atún, huevo y judías verdes."
-                }
-            };
-        }
+            Query = model.Query,
+            Meals = items
+        };
 
         return View(vm);
     }
 
-    // Page 4: Details (placeholder tipado)
+    // Details: trae receta por id
     [HttpGet]
-    public IActionResult Details(string id)
+    public async Task<IActionResult> Details(string id, CancellationToken ct)
     {
         if (string.IsNullOrWhiteSpace(id)) return BadRequest();
-        return View(new MealDetailVm { Id = id });
+
+        var meal = await _meals.GetByIdAsync(id, ct);
+        if (meal is null) return NotFound();
+
+        return View(meal);
     }
 
-    // Page 1: Login (placeholder)
     [HttpGet]
     public IActionResult Login() => View();
+    
 }
