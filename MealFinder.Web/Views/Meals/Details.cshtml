@@ -1,0 +1,7 @@
+@model MealDetailVm
+@{
+    ViewData["Title"] = "Detalle";
+}
+<h1>Detalle del plato @Model.Id</h1>
+<p class="text-muted">Aquí mostraremos imagen, ingredientes y pasos (TheMealDB) en el próximo paso.</p>
+<p><a asp-controller="Meals" asp-action="Search">← Volver a buscar</a></p>
