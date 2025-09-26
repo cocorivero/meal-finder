@@ -1,0 +1,50 @@
+# --- Build output
+bin/
+obj/
+out/
+artifacts/
+publish/
+
+# --- Visual Studio / MSBuild
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# --- JetBrains Rider
+.idea/
+*.iml
+
+# --- VS Code (ignora la carpeta completa; quítalo si quieres versionar ajustes)
+.vscode/
+
+# --- Pruebas y cobertura
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# --- NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/packages/
+
+# --- Logs
+*.log
+logs/
+
+# --- Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# --- Configs locales / secretos (no subas los locales)
+appsettings.*.local.json
+secrets.json
+
+# --- ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
