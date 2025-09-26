@@ -1,18 +1,7 @@
-@model SearchFormVm
 @{
   ViewData["Title"] = "Search Meals";
 }
 
 <h1 class="mb-3">Busca una receta</h1>
 
-<form asp-controller="Meals" asp-action="Results" method="get" class="row g-2">
-  <div class="col-sm-9">
-    <input asp-for="Query" class="form-control" placeholder="Ej. Carbonara" aria-label="Nombre del plato" />
-    <span class="text-danger" asp-validation-for="Query"></span>
-  </div>
-  <div class="col-sm-3 d-grid">
-    <button class="btn btn-primary" type="submit">Search</button>
-  </div>
-</form>
-
-<partial name="_ValidationScriptsPartial" />
+<partial name="_SearchBar" model="new SearchFormVm { Query = Model.Query }" />

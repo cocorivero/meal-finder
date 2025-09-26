@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MealFinder.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+479c55a757661361da465f60234d48b7899bfaa1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1c5bc2dd3ec6602347e64dc34c64dcb174a3c7ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("MealFinder.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MealFinder.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
