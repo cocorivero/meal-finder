@@ -5,7 +5,6 @@ public class MealDbSearchResponse
     public List<MealDbMeal>? meals { get; set; }
 }
 
-// Solo los campos que usaremos (puedes ampliar si lo necesitas)
 public class MealDbMeal
 {
     public string idMeal { get; set; } = "";
@@ -16,8 +15,6 @@ public class MealDbMeal
     public string? strInstructions { get; set; }
     public string? strSource { get; set; }
     public string? strYoutube { get; set; }
-
-    // Ingredientes/medidas 1..20 (TheMealDB trabaja así)
     public string? strIngredient1 { get; set; }  public string? strMeasure1 { get; set; }
     public string? strIngredient2 { get; set; }  public string? strMeasure2 { get; set; }
     public string? strIngredient3 { get; set; }  public string? strMeasure3 { get; set; }

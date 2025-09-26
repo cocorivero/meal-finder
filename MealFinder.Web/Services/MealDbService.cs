@@ -39,7 +39,6 @@ public class MealDbService : IMealService
 
             if (data?.meals is null) return new();
 
-            // Mapear a tarjetas (lista)
             return data.meals.Select(m => new MealListItemVm
             {
                 Id = m.idMeal,
@@ -115,7 +114,6 @@ public class MealDbService : IMealService
     private static List<(string Ingredient, string Measure)> BuildIngredients(MealDbMeal m)
     {
         var result = new List<(string, string)>();
-        // Recorremos 1..20 y tomamos pares no vacíos
         for (int i = 1; i <= 20; i++)
         {
             var ing = GetProp(m, $"strIngredient{i}");
@@ -164,7 +162,7 @@ public class MealDbService : IMealService
         {
             var chunk = await SearchByFirstLetterAsync(c, ct);
             foreach (var item in chunk)
-                dict[item.Id] = item; // evita duplicados por Id
+                dict[item.Id] = item; 
         }
         return dict.Values.OrderBy(v => v.Name).ToList();
     }

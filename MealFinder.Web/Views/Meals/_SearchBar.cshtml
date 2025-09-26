@@ -1,25 +1,52 @@
 @model SearchFormVm
 <form asp-controller="Meals" asp-action="Results" method="get" class="gsearch-form" role="search">
   <div class="gsearch-box">
-    <button type="submit" class="icon-btn icon-left" aria-label="Buscar">
-      <!-- Lupa (SVG) -->
+    <button type="submit" class="icon-btn icon-left" aria-label="Search">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <span class="visually-hidden">Buscar</span>
     </button>
 
-    <input asp-for="Query" class="gsearch-input" placeholder="Buscar recetas (ej. Carbonara)"
-      aria-label="Buscar recetas" autocomplete="off" autofocus />
+    <input asp-for="Query" class="gsearch-input" placeholder="Search for recipes (de. Carbonara)"
+      aria-label="Search for recipes" autocomplete="off" autofocus />
 
 
-    <button type="submit" class="icon-btn icon-right" aria-label="Buscar">
-      <!-- Enter/arrow -->
+    <button type="submit" class="icon-btn icon-right" aria-label="Search">
       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 12l-8 8v-6H4v-4h8V4z" />
       </svg>
     </button>
   </div>
 
-  <span class="text-danger small mt-2 d-block" asp-validation-for="Query"></span>
+  <span class="text-danger small mt-2 d-block"></span>
 </form>
 
 <partial name="_ValidationScriptsPartial" />
+
+<script>
+(function () {
+  function toggle(form) {
+    const input = form.querySelector('.gsearch-input');
+    const submits = form.querySelectorAll('button[type="submit"]');
+    const hasText = (input?.value || '').trim().length > 0;
+
+    submits.forEach(btn => {
+      btn.disabled = !hasText;
+      btn.setAttribute('aria-disabled', (!hasText).toString());
+    });
+  }
+
+  document.querySelectorAll('.gsearch-form').forEach(form => {
+    toggle(form);
+
+    form.addEventListener('input', e => {
+      if (e.target.matches('.gsearch-input')) toggle(form);
+    });
+
+    form.addEventListener('submit', e => {
+      const input = form.querySelector('.gsearch-input');
+      if (!input || (input.value || '').trim().length === 0) {
+        e.preventDefault();
+      }
+    });
+  });
+})();
+</script>

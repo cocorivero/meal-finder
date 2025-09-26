@@ -5,18 +5,31 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light">
-    <title>@ViewData["Title"] - TheMealDB</title>
+    <title>@ViewData["Title"] - TheMeal</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/MealFinder.Web.styles.css" asp-append-version="true" />
+    <link rel="icon" href="~/img/favicon.png">
 </head>
 
 <body>
     <header>
         <nav class="navbar navbar-expand-sm navbar-light bg-white  mb-3">
             <div class="container-fluid">
-                @* <a class="navbar-brand" asp-controller="Meals" asp-action="Search">TheMealDB</a> *@
+                @{
+                    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+                    var action = ViewContext.RouteData.Values["action"]?.ToString();
+                    var isHome = (controller == "Meals" && action == "Search");
+                }
+                @if (!isHome)
+                {
+                    <li class="nav-item">
+                        <a class="navbar-brand ps-3" asp-controller="Meals" asp-action="Search">
+                            <img src="~/img/logo1.png" alt="Meal Finder" class="navbar-logo" />
+                        </a>
+                    </li>
+                }
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                     aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -24,16 +37,11 @@
                 </button>
 
                 <div id="mainNav" class="navbar-collapse collapse">
-                    <!-- 👉 ms-auto empuja el grupo a la derecha -->
                     <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
 
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Meals" asp-action="Search"><i
-                                    class="fa-solid fa-table-cells"></i></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Meals" asp-action="Login"><i
-                                    class="fa-solid fa-user"></i></a>
+                        <li class="nav-item ">
+                            <a class="nav-link text-dark color" asp-controller="Meals" asp-action="Login"><i
+                                    class="fa-solid fa-user fa-lg text-brand text-brand-hover"></i></a>
                         </li>
                     </ul>
                 </div>
@@ -49,7 +57,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container justify-content-center align-items-center text-center">
-            &copy; 2025 - MealFinder.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; @DateTime.UtcNow.Year - MealFinder.Web</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

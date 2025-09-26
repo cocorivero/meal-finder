@@ -23,12 +23,10 @@ public class MealsController : Controller
 
         if (string.IsNullOrWhiteSpace(model.Query))
         {
-            ModelState.AddModelError(nameof(model.Query), "Escribe el nombre de un plato para buscar.");
-            return View("Search", model);
+            // Sin mensajes: me quedo en Results con lista vacía (o decide tu fallback)
+            var empty = new SearchResultsVm { Query = "", Meals = new() };
+            return View("Results", empty);
         }
-
-        if (!ModelState.IsValid)
-            return View("Search", model);
 
         var items = await _meals.SearchAsync(model.Query, ct);
 
@@ -41,7 +39,6 @@ public class MealsController : Controller
         return View(vm);
     }
 
-    // Details: trae receta por id
     [HttpGet]
     public async Task<IActionResult> Details(string id, CancellationToken ct)
     {

@@ -1,28 +1,22 @@
-@model SearchResultsVm //esto le dice al archivo que espera un SearchResultsVm que tiene sus propiedades
+@model SearchResultsVm 
 @{
-    ViewData["Title"] = "Resultados";
+    ViewData["Title"] = "Results";
 }
 @{
     var letters = Enumerable.Range('A', 26).Select(x => (char)x).ToList();
 }
 <nav class="results-toolbar d-flex align-items-center gap-2 mb-3">
-  <!-- Botón/Link atrás (solo icono) -->
-  <a class="back-btn" asp-controller="Meals" asp-action="Search" aria-label="Volver">
-    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-    <span class="visually-hidden">Volver</span>
-  </a>
 
-  <!-- La barra ocupa el resto del ancho -->
   <div class="flex-grow-1">
     <partial name="_SearchBar" model="new SearchFormVm { Query = Model.Query }" />
   </div>
 </nav>
 
 
-<h1 class="mb-1">Resultados para "@Model.Query"</h1>
+<h1 class="mb-1">Results for "@Model.Query"</h1>
 @if (Model.Meals?.Count > 0)
 {
-    <p class="text-muted">@Model.Meals.Count resultado(s)</p>
+    <p class="text-muted">@Model.Meals.Count Results(s)</p>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
         @foreach (var meal in Model.Meals)
         {
@@ -35,7 +29,6 @@
 else
 {
     <div class="alert alert-info mt-3">
-        No hay resultados para esta búsqueda (aún). En el siguiente paso conectaremos con TheMealDB.
-        <div class="mt-2">Consejo: escribe <code>demo</code> para ver la UI con datos de prueba.</div>
+        There are no results for this search.
     </div>
 }

@@ -1,12 +1,14 @@
+@model SearchFormVm
 @{
   ViewData["Title"] = "Search Meals";
 }
 
 <div class="gsearch-hero">
+ @* <img src="~/img/logo1.png" alt="Meal Finder" class="home-logo" /> *@
   <h1 class="gsearch-logo">Meal Finder</h1>
 
   <div class="gsearch-box-wrapper">
-    <partial name="_SearchBar" model="new SearchFormVm { Query = Model?.Query }" />
+    <partial name="_SearchBar" model="Model" />
   </div>
 
   <!-- Chips opcionales -->

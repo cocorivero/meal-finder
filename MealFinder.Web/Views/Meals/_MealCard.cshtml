@@ -26,13 +26,8 @@
 
     </p>
 
-    @* @if (!string.IsNullOrWhiteSpace(Model.Description))
-    {
-      <p class="card-text flex-grow-1">@Model.Description</p>
-    } *@
-
-    <a class="btn btn-outline-primary mt-auto" asp-controller="Meals" asp-action="Details" asp-route-id="@Model.Id">
-      Ver detalle
+    <a class="btn btn-outline-brand mt-auto" asp-controller="Meals" asp-action="Details" asp-route-id="@Model.Id">
+     View details
     </a>
   </div>
 </div>
