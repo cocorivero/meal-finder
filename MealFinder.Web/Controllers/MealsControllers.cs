@@ -1,21 +1,20 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MealFinder.Web.Models;
 using MealFinder.Web.Services;
 
 namespace MealFinder.Web.Controllers;
-
+[Authorize]
 public class MealsController : Controller
 {
     private readonly IMealService _meals;
 
     public MealsController(IMealService meals) => _meals = meals;
 
-    // Search (igual que antes)
+    [AllowAnonymous]
     [HttpGet]
     public IActionResult Search()
     { return View(new SearchFormVm()); }
-
-    // Results: ahora llama a la API real
     [HttpGet]
     public async Task<IActionResult> Results([FromQuery] SearchFormVm model, CancellationToken ct)
     {
@@ -23,7 +22,6 @@ public class MealsController : Controller
 
         if (string.IsNullOrWhiteSpace(model.Query))
         {
-            // Sin mensajes: me quedo en Results con lista vacía (o decide tu fallback)
             var empty = new SearchResultsVm { Query = "", Meals = new() };
             return View("Results", empty);
         }
@@ -56,8 +54,6 @@ public class MealsController : Controller
     [HttpGet]
     public async Task<IActionResult> Index(string? scope, char? f, CancellationToken ct)
     {
-        // scope: "all" para traer todo; por defecto, por letra
-        // f: letra (A..Z). Si no viene, usamos 'A'
         var letter = char.ToUpperInvariant(f ?? 'A');
 
         List<MealListItemVm> items =
@@ -73,7 +69,6 @@ public class MealsController : Controller
             Meals = items
         };
 
-        // Reutilizamos la vista Results para mantener exactamente el mismo estilo
         return View("Results", vm);
     }
 

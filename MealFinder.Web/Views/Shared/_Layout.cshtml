@@ -1,4 +1,23 @@
-﻿<!DOCTYPE html>
+﻿@using System.Security.Claims
+
+@{
+    var principal = Context?.User;
+    var isAuth = principal?.Identity?.IsAuthenticated == true;
+
+    string displayName = "";
+    string initial = "?";
+
+    if (isAuth)
+    {
+        displayName = principal!.Identity!.Name
+        ?? principal.FindFirst(ClaimTypes.Email)?.Value
+        ?? "";
+        if (!string.IsNullOrWhiteSpace(displayName))
+            initial = char.ToUpper(displayName[0]).ToString();
+    }
+}
+
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -15,20 +34,23 @@
 
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-light bg-white  mb-3">
+        <nav class="navbar navbar-expand-sm navbar-light bg-white mb-3">
             <div class="container-fluid">
                 @{
                     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
                     var action = ViewContext.RouteData.Values["action"]?.ToString();
                     var isHome = (controller == "Meals" && action == "Search");
+                    var isLogin = (controller == "Account" && action == "Login");
+                    var isAuth = User?.Identity?.IsAuthenticated ?? false;
+                    var name = isAuth ? (User.Identity?.Name ?? User.FindFirst(ClaimTypes.Email)?.Value) : null;
+
                 }
+
                 @if (!isHome)
                 {
-                    <li class="nav-item">
-                        <a class="navbar-brand ps-3" asp-controller="Meals" asp-action="Search">
-                            <img src="~/img/logo1.png" alt="Meal Finder" class="navbar-logo" />
-                        </a>
-                    </li>
+                    <a class="navbar-brand ps-3" asp-controller="Meals" asp-action="Search">
+                        <img src="~/img/logo1.png" alt="Meal Finder" class="navbar-logo" />
+                    </a>
                 }
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
@@ -36,19 +58,42 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div id="mainNav" class="navbar-collapse collapse">
+                <div id="mainNav" class="collapse navbar-collapse">
                     <ul class="navbar-nav ms-auto mb-2 mb-sm-0">
-
-                        <li class="nav-item ">
-                            <a class="nav-link text-dark color" asp-controller="Meals" asp-action="Login"><i
-                                    class="fa-solid fa-user fa-lg text-brand text-brand-hover"></i></a>
-                        </li>
+                        @if (isAuth)
+                        {
+                            <li class="nav-item d-flex align-items-center">
+                                <span class="avatar-initial me-2" aria-hidden="true">@initial</span>
+                                <span class="nav-link">@displayName</span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="nav-link btn btn-link text-dark" aria-label="Logout"
+                                        title="Logout">
+                                        <i class="fa-solid fa-right-from-bracket text-brand" aria-hidden="true"></i>
+                                        <span class="visually-hidden">Logout</span>
+                                    </button>
+                                </form>
+                            </li>
+                        }
+                        else if (!isLogin)
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-outline-primary btn-outline-brand btn-sm d-inline-flex align-items-center gap-2"
+                                    asp-controller="Account" asp-action="Login" aria-label="Login" title="Login">
+                                    <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                                    <span>Login</span>
+                                </a>
+                            </li>
+                        }
                     </ul>
+
                 </div>
             </div>
         </nav>
-
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
@@ -57,9 +102,10 @@
 
     <footer class="border-top footer text-muted">
         <div class="container justify-content-center align-items-center text-center">
-            &copy; @DateTime.UtcNow.Year - MealFinder.Web</a>
+            &copy; @DateTime.UtcNow.Year - MealFinder.Web
         </div>
     </footer>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

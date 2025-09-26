@@ -1,0 +1,19 @@
+@{
+  ViewData["Title"] = "Login";
+  var returnUrl = (string?)ViewData["ReturnUrl"];
+}
+<div class="container py-5 d-flex justify-content-center">
+  <div class="card p-4 shadow-sm" style="max-width:420px; width:100%;">
+    <h1 class="h4 mb-3 text-center">
+      Sign in
+      <img src="~/img/google_logo.png" alt="Google" class="inline-logo" />
+    </h1>
+    <form asp-action="GoogleLogin" method="post" class="d-grid gap-3">
+      <input type="hidden" name="returnUrl" value="@returnUrl" />
+      @Html.AntiForgeryToken()
+      <button type="submit" class="btn btn-outline-brand d-flex align-items-center justify-content-center gap-2">
+        Continue with Google
+      </button>
+    </form>
+  </div>
+</div>

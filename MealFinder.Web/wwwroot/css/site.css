@@ -1,5 +1,6 @@
 
 @import url("/lib/fontawesome/css/all.min.css");
+@import url("/lib/bootstrap-icons/font/bootstrap-icons.min.css");
 
 html {
   font-size: 14px;
@@ -62,7 +63,7 @@ body {
   font-size: clamp(40px, 8vw, 72px);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #202124;
+  color: #1c7d54;
 }
 
 .gsearch-box-wrapper {
@@ -139,13 +140,14 @@ body {
   display: inline-block;
   padding: 6px 12px;
   border-radius: 999px;
-  background: #f1f3f4;
+  background: #0b794b16;
   color: #202124;
   text-decoration: none;
   font-size: 14px;
 }
+
 .chip:hover {
-  background: #e8eaed;
+  background: #08613c50;
 }
 
 .results-toolbar { min-height: 44px; }
@@ -166,8 +168,8 @@ body {
   pointer-events: none;
 }
 
-.navbar-logo { height: 50px; width: auto; object-fit: contain; }
-.home-logo { height: 80px; width: auto; object-fit: contain; }
+.navbar-logo { height: 35px; width: auto; object-fit: contain; }
+.home-logo { height: 130px; width: auto; object-fit: contain; }
 .text-brand { color: #1c7d54; }
 .text-brand-hover:hover { color: #0b5c3d; }
 
@@ -181,4 +183,18 @@ body {
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
     box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #36cb1a;
+}
+
+.avatar-initial{
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: #1c7d54; color: #fff;
+  font-weight: 700; font-size: 0.95rem; line-height: 1;
+}
+
+.inline-logo{
+  height: 1.5em;        /* igual al tamaño de la fuente actual */
+  width: auto;        /* mantiene proporción */
+  
 }
