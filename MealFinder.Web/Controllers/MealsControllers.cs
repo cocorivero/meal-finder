@@ -32,16 +32,6 @@ public class MealsController : Controller
 
         var items = await _meals.SearchAsync(model.Query, ct);
 
-        items.Add(new MealListItemVm
-        {
-            Id = "fake-noimg",
-            Name = "Receta sin imagen (QA)",
-            ThumbUrl = null, // <--- sin imagen
-            Category = "Test",
-            Area = "Test",
-            Description = "Elemento de prueba sin imagen para validar el placeholder."
-        });
-
         var vm = new SearchResultsVm
         {
             Query = model.Query,

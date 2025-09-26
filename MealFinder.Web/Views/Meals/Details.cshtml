@@ -2,7 +2,9 @@
 @{
     ViewData["Title"] = @Model.Name ?? "Detalle";
 }
+<p><a asp-controller="Meals" asp-action="Search">← Volver a buscar</a></p>
 <div class="row g-4">
+
     <div class="col-md-5">
         @if (!string.IsNullOrWhiteSpace(Model.ThumbUrl))
         {
@@ -40,6 +42,5 @@
             }
         </div>
 
-        <p class="mt-4"><a asp-controller="Meals" asp-action="Search">← Volver a buscar</a></p>
     </div>
 </div>

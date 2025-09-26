@@ -2,6 +2,17 @@
   ViewData["Title"] = "Search Meals";
 }
 
-<h1 class="mb-3">Busca una receta</h1>
+<div class="gsearch-hero">
+  <h1 class="gsearch-logo">Meal Finder</h1>
 
-<partial name="_SearchBar" model="new SearchFormVm { Query = Model.Query }" />
+  <div class="gsearch-box-wrapper">
+    <partial name="_SearchBar" model="new SearchFormVm { Query = Model?.Query }" />
+  </div>
+
+  <!-- Chips opcionales -->
+  <div class="gsearch-chips">
+    <a class="chip" asp-controller="Meals" asp-action="Results" asp-route-Query="Carbonara">Carbonara</a>
+    <a class="chip" asp-controller="Meals" asp-action="Results" asp-route-Query="Chicken">Chicken</a>
+    <a class="chip" asp-controller="Meals" asp-action="Results" asp-route-Query="Salad">Salad</a>
+  </div>
+</div>

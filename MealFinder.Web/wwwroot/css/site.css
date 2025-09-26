@@ -1,3 +1,6 @@
+
+@import url("/lib/fontawesome/css/all.min.css");
+
 html {
   font-size: 14px;
 }
@@ -8,7 +11,11 @@ html {
   }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
@@ -21,11 +28,142 @@ body {
   margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Fuerza esquema claro para controles nativos */
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: #fff;
+  color: #202124;
+}
+
+/* Contenedor centrado tipo "Google" */
+.gsearch-hero {
+  min-height: calc(100vh - 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.gsearch-logo {
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #202124;
+}
+
+/* Caja del buscador */
+.gsearch-box-wrapper {
+  width: min(640px, 92vw);
+}
+.gsearch-form {
+  width: 100%;
+}
+
+.gsearch-box {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe1e5;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.gsearch-box:hover {
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.15);
+}
+
+.gsearch-box:focus-within {
+  border-color: #dfe1e5;
+  box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+}
+
+.gsearch-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  padding: 10px 96px 10px 44px; /* espacio para iconos */
+  background: transparent;
+  color: #202124;
+}
+
+.icon-btn {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #5f6368;
+}
+
+.icon-left {
+  left: 2px;
+}
+.icon-right {
+  right: 2px;
+}
+.icon-right-2 {
+  right: 42px;
+}
+.icon-btn svg {
+  fill: currentColor;
+}
+
+/* Chips sugeridos (claros) */
+.gsearch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #f1f3f4;
+  color: #202124;
+  text-decoration: none;
+  font-size: 14px;
+}
+.chip:hover {
+  background: #e8eaed;
+}
+
+/* Toolbar de resultados en una fila */
+.results-toolbar { min-height: 44px; }
+
+/* En este contexto, el form debe estirarse al ancho disponible */
+.results-toolbar .gsearch-form { width: 100%; }
+
+/* Ajuste visual del botón atrás */
+.back-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  color: #5f6368; text-decoration: none;
+}
+.back-btn:hover { background: #f1f3f4; color: #202124; }
+

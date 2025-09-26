@@ -1,15 +1,25 @@
-@* _SearchBar *@
-
 @model SearchFormVm
+<form asp-controller="Meals" asp-action="Results" method="get" class="gsearch-form" role="search">
+  <div class="gsearch-box">
+    <button type="submit" class="icon-btn icon-left" aria-label="Buscar">
+      <!-- Lupa (SVG) -->
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <span class="visually-hidden">Buscar</span>
+    </button>
 
-<form asp-controller="Meals" asp-action="Results" method="get" class="row g-2">
-  <div class="col-sm-9">
-    <input asp-for="Query" class="form-control" placeholder="Ej. Carbonara" aria-label="Nombre del plato" />
-    <span class="text-danger" asp-validation-for="Query"></span>
+    <input asp-for="Query" class="gsearch-input" placeholder="Buscar recetas (ej. Carbonara)"
+      aria-label="Buscar recetas" autocomplete="off" autofocus />
+
+
+    <button type="submit" class="icon-btn icon-right" aria-label="Buscar">
+      <!-- Enter/arrow -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 12l-8 8v-6H4v-4h8V4z" />
+      </svg>
+    </button>
   </div>
-  <div class="col-sm-3 d-grid">
-    <button class="btn btn-primary" type="submit">Search</button>
-  </div>
+
+  <span class="text-danger small mt-2 d-block" asp-validation-for="Query"></span>
 </form>
 
 <partial name="_ValidationScriptsPartial" />
